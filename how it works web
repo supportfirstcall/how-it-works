@@ -1,1 +1,1099 @@
-<iframe src="https://claude.site/public/artifacts/3328e3f6-2775-4cf1-8090-b0ea256924c0/embed" title="Claude Artifact" width="100%" height="600" frameborder="0" allow="clipboard-write" allowfullscreen></iframe>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works - FirstCall Telehealth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-primary: #004d4d;
+  --teal-light: #1d9e75;
+  --teal-lighter: #e1f5ee;
+  --amber: #ba7517;
+  --amber-light: #ef9f27;
+  --coral: #d85a30;
+  --gray-dark: #2c2c2a;
+  --gray-medium: #73726c;
+  --gray-light: #e5e3db;
+  --bg: #ffffff;
+  --bg-alt: #f8f7f4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  color: var(--gray-dark);
+  line-height: 1.6;
+  background: var(--bg);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Navigation */
+nav {
+  background: var(--bg);
+  border-bottom: 1px solid var(--gray-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--teal-primary);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.logo-badge {
+  background: var(--teal-primary);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--gray-dark);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--teal-primary);
+}
+
+.btn-primary {
+  background: var(--teal-primary);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--teal-light);
+  transform: translateY(-1px);
+}
+
+/* Hero */
+.hero {
+  padding: 80px 0 60px;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+  text-align: center;
+}
+
+.hero-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--teal-primary);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--gray-medium);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Section Styles */
+section {
+  padding: 80px 0;
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-dark {
+  background: var(--teal-primary);
+  color: white;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.section-dark .section-label {
+  color: var(--amber-light);
+}
+
+.section-title {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 700;
+  color: var(--teal-primary);
+  margin-bottom: 16px;
+}
+
+.section-dark .section-title {
+  color: white;
+}
+
+.section-description {
+  font-size: 18px;
+  color: var(--gray-medium);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.section-dark .section-description {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Workflow Steps */
+.workflow-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.step-card {
+  background: white;
+  border: 1px solid var(--gray-light);
+  border-radius: 12px;
+  padding: 32px 24px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: var(--teal-light);
+}
+
+.step-number {
+  position: absolute;
+  top: -16px;
+  left: 24px;
+  width: 40px;
+  height: 40px;
+  background: var(--teal-primary);
+  color: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.step-number.coral { background: var(--coral); }
+.step-number.amber { background: var(--amber); }
+
+.step-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+}
+
+.step-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--gray-dark);
+  margin-bottom: 12px;
+}
+
+.step-description {
+  font-size: 14px;
+  color: var(--gray-medium);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.step-badge {
+  display: inline-block;
+  background: var(--teal-lighter);
+  color: var(--teal-primary);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.timeline-box {
+  background: white;
+  border: 2px solid var(--teal-light);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+}
+
+.timeline-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--teal-primary);
+  margin-bottom: 12px;
+}
+
+.timeline-flow {
+  font-size: 16px;
+  color: var(--teal-light);
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.timeline-subtitle {
+  font-size: 15px;
+  color: var(--gray-medium);
+}
+
+/* Portal Grid */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.portal-card {
+  background: white;
+  border: 2px solid var(--gray-light);
+  border-radius: 12px;
+  padding: 40px 32px;
+  transition: all 0.3s;
+}
+
+.portal-card:hover {
+  border-color: var(--teal-light);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.portal-card.highlight {
+  border-color: var(--teal-light);
+  background: var(--bg);
+}
+
+.portal-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.portal-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--teal-primary);
+  margin-bottom: 12px;
+}
+
+.portal-subtitle {
+  font-size: 14px;
+  color: var(--gray-medium);
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.portal-features {
+  list-style: none;
+}
+
+.portal-features li {
+  padding: 10px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.check {
+  color: var(--teal-light);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Feature Grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 28px 24px;
+  transition: all 0.3s;
+}
+
+.feature-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--amber-light);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.feature-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.feature-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* FAQ */
+.faq-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.faq-item {
+  background: white;
+  border: 1px solid var(--gray-light);
+  border-radius: 12px;
+  padding: 28px;
+  transition: all 0.3s;
+}
+
+.faq-item:hover {
+  border-color: var(--teal-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.faq-question {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--teal-primary);
+  margin-bottom: 12px;
+}
+
+.faq-answer {
+  font-size: 15px;
+  color: var(--gray-medium);
+  line-height: 1.7;
+}
+
+/* Interactive Workflow */
+.workflow-interactive {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 48px 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.step-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gray-light);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--teal-light);
+  transform: scale(1.4);
+}
+
+.step-content {
+  min-height: 320px;
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.step-panel {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.4s, transform 0.4s;
+  position: absolute;
+  width: 100%;
+}
+
+.step-panel.active {
+  opacity: 1;
+  transform: translateY(0);
+  position: relative;
+}
+
+.interactive-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--gray-light);
+  border-radius: 16px;
+  padding: 40px 36px;
+  text-align: center;
+}
+
+.coral-border { border-left: 4px solid var(--coral); }
+.teal-border { border-left: 4px solid var(--teal-light); }
+.amber-border { border-left: 4px solid var(--amber); }
+
+.step-number-large {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--teal-light);
+  margin-bottom: 16px;
+}
+
+.step-title-large {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gray-dark);
+  margin-bottom: 20px;
+}
+
+.step-desc-large {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--gray-medium);
+  margin-bottom: 12px;
+}
+
+.step-highlight-large {
+  display: inline-block;
+  background: var(--teal-lighter);
+  color: var(--teal-primary);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.step-ctas {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cta-primary {
+  background: var(--teal-primary);
+  color: white;
+  border: 2px solid var(--teal-primary);
+}
+
+.cta-primary:hover {
+  background: var(--teal-light);
+  border-color: var(--teal-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 77, 77, 0.2);
+}
+
+.cta-secondary {
+  background: transparent;
+  color: var(--teal-primary);
+  border: 2px solid var(--teal-primary);
+}
+
+.cta-secondary:hover {
+  background: var(--teal-lighter);
+  transform: translateY(-2px);
+}
+
+.nav-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.nav-btn {
+  flex: 1;
+  padding: 14px 24px;
+  background: var(--bg-alt);
+  border: 1px solid var(--gray-light);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gray-dark);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  background: var(--teal-lighter);
+  border-color: var(--teal-light);
+  color: var(--teal-primary);
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nav-btn:disabled:hover {
+  background: var(--bg-alt);
+  border-color: var(--gray-light);
+  color: var(--gray-dark);
+}
+
+.auto-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--gray-medium);
+}
+
+.toggle {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  background: var(--gray-light);
+  border-radius: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.toggle.active {
+  background: var(--teal-light);
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.toggle.active .toggle-knob {
+  transform: translateX(22px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+  
+  .workflow-steps {
+    grid-template-columns: 1fr;
+  }
+  
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .workflow-interactive {
+    padding: 32px 20px;
+  }
+  
+  .step-title-large {
+    font-size: 24px;
+  }
+  
+  .nav-controls {
+    flex-direction: column;
+  }
+  
+  .nav-btn {
+    width: 100%;
+  }
+  
+  .step-ctas {
+    flex-direction: column;
+  }
+  
+  .cta-btn {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <div class="logo-badge">FC</div>
+      FirstCall Telehealth
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="how-it-works.html">How It Works</a>
+      <a href="resources.html">Resources</a>
+      <a href="roi_calculator.html">ROI Calculator</a>
+      <button class="btn-primary">Get Started</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">Rapid Response</div>
+    <h1>From Injury to Clearance<br>in Four Steps</h1>
+    <p>
+      Clinician-led, physician-supervised care that gets first responders back on duty — safely, documented, and compliant.
+    </p>
+  </div>
+</section>
+
+<!-- Rapid Response Workflow -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">The Process</div>
+      <h2 class="section-title">How FirstCall Works</h2>
+      <p class="section-description">
+        Immediate physician triage → treatment guidance → full documentation → return-to-duty decision. One platform. One call.
+      </p>
+    </div>
+    
+    <div class="workflow-steps">
+      <div class="step-card">
+        <div class="step-number coral">1</div>
+        <svg class="step-icon" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" fill="#FAECE7" stroke="#D85A30" stroke-width="2"/>
+          <path d="M24 26 Q22 23 24 20 L27 17 Q29 15 31 17 L35 21 Q37 23 36 26 L32 34 Q37 39 42 44 L49 40 Q52 38 54 40 L58 44 Q60 46 58 50 L54 54 Q50 58 46 54 Z" fill="none" stroke="#993C1D" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="step-title">Injury Occurs</h3>
+        <p class="step-description">
+          First responder sustains injury or exposure on duty and calls FirstCall immediately from the scene.
+        </p>
+        <span class="step-badge">Connected in seconds</span>
+      </div>
+      
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <svg class="step-icon" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" fill="#E1F5EE" stroke="#1D9E75" stroke-width="2"/>
+          <rect x="28" y="18" width="8" height="28" rx="2" fill="#0F6E56"/>
+          <rect x="18" y="28" width="28" height="8" rx="2" fill="#0F6E56"/>
+        </svg>
+        <h3 class="step-title">Physician Triage</h3>
+        <p class="step-description">
+          Board-certified physician assesses injury severity and determines if ER visit is necessary.
+        </p>
+        <span class="step-badge">Immediate assessment</span>
+      </div>
+      
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <svg class="step-icon" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" fill="#E1F5EE" stroke="#1D9E75" stroke-width="2"/>
+          <rect x="22" y="18" width="20" height="28" rx="3" fill="none" stroke="#0F6E56" stroke-width="2"/>
+          <line x1="26" y1="24" x2="38" y2="24" stroke="#1D9E75" stroke-width="1.5"/>
+          <line x1="26" y1="30" x2="38" y2="30" stroke="#1D9E75" stroke-width="1.5"/>
+          <line x1="26" y1="36" x2="38" y2="36" stroke="#1D9E75" stroke-width="1.5"/>
+          <line x1="26" y1="42" x2="34" y2="42" stroke="#1D9E75" stroke-width="1.5"/>
+        </svg>
+        <h3 class="step-title">Treatment + Documentation</h3>
+        <p class="step-description">
+          Clinical care protocols, treatment instructions, and full documentation for workers' comp compliance.
+        </p>
+        <span class="step-badge">Documented & compliant</span>
+      </div>
+      
+      <div class="step-card">
+        <div class="step-number amber">4</div>
+        <svg class="step-icon" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+          <path d="M32 16 L44 22 L44 38 Q44 46 32 52 Q20 46 20 38 L20 22 Z" fill="none" stroke="#854F0B" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M26 32 L30 37 L38 26" fill="none" stroke="#854F0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="step-title">Return-to-Duty</h3>
+        <p class="step-description">
+          Physician makes clearance determination. First responder returns to patrol or receives follow-up care plan.
+        </p>
+        <span class="step-badge">Minutes to clearance</span>
+      </div>
+    </div>
+    
+    <div class="timeline-box">
+      <div class="timeline-title">Complete Workflow: Minutes, Not Hours</div>
+      <div class="timeline-flow">Immediate care → ER diversion → Documented compliance</div>
+      <div class="timeline-subtitle">Clinician-led, physician-supervised, documented and compliant</div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Workflow -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Interactive Demo</div>
+      <h2 class="section-title">See the Process in Action</h2>
+      <p class="section-description">
+        Click through each step or enable auto-play to see the complete workflow.
+      </p>
+    </div>
+    
+    <div class="workflow-interactive">
+      <div class="step-indicator">
+        <div class="dot active" data-step="0"></div>
+        <div class="dot" data-step="1"></div>
+        <div class="dot" data-step="2"></div>
+        <div class="dot" data-step="3"></div>
+      </div>
+
+      <div class="step-content">
+        <div class="step-panel active" data-step="0">
+          <div class="interactive-card coral-border">
+            <div class="step-number-large">STEP 1</div>
+            <div class="step-title-large">Injury Occurs</div>
+            <div class="step-desc-large">First responder sustains injury or exposure on duty</div>
+            <div class="step-desc-large">Calls FirstCall immediately from the scene</div>
+            <div class="step-highlight-large">Connected in seconds</div>
+            <div class="step-ctas">
+              <a href="#employee-portal" class="cta-btn cta-primary">Employee Portal →</a>
+              <a href="#contact" class="cta-btn cta-secondary">How to Report</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-panel" data-step="1">
+          <div class="interactive-card teal-border">
+            <div class="step-number-large">STEP 2</div>
+            <div class="step-title-large">Physician Triage</div>
+            <div class="step-desc-large">Board-certified physician assesses injury severity</div>
+            <div class="step-desc-large">Determines if ER visit is necessary or care can be managed virtually</div>
+            <div class="step-highlight-large">Immediate medical assessment</div>
+            <div class="step-ctas">
+              <a href="#clinical-team" class="cta-btn cta-primary">Meet Our Physicians →</a>
+              <a href="#how-it-works" class="cta-btn cta-secondary">Triage Process</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-panel" data-step="2">
+          <div class="interactive-card teal-border">
+            <div class="step-number-large">STEP 3</div>
+            <div class="step-title-large">Treatment Guidance</div>
+            <div class="step-desc-large">Clinical care protocols and treatment instructions</div>
+            <div class="step-desc-large">Full documentation for workers' comp compliance</div>
+            <div class="step-highlight-large">Documented and compliant</div>
+            <div class="step-ctas">
+              <a href="#employer-portal" class="cta-btn cta-primary">View Documentation →</a>
+              <a href="#compliance" class="cta-btn cta-secondary">OSHA Compliance</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-panel" data-step="3">
+          <div class="interactive-card amber-border">
+            <div class="step-number-large">STEP 4</div>
+            <div class="step-title-large">Return-to-Duty Decision</div>
+            <div class="step-desc-large">Physician makes clearance determination</div>
+            <div class="step-desc-large">Officer returns to patrol or receives follow-up care plan</div>
+            <div class="step-highlight-large">Minutes to clearance</div>
+            <div class="step-ctas">
+              <a href="#contact" class="cta-btn cta-primary">Schedule a Demo →</a>
+              <a href="#roi" class="cta-btn cta-secondary">ROI Calculator</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <button class="nav-btn" id="prev-btn" disabled onclick="navigate(-1)">← Previous</button>
+        <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next →</button>
+      </div>
+
+      <div class="auto-toggle">
+        <span>Auto-play</span>
+        <div class="toggle" id="auto-toggle" onclick="toggleAuto()">
+          <div class="toggle-knob"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+let currentStep = 0;
+let autoPlay = false;
+let autoInterval = null;
+
+function navigate(direction) {
+  const newStep = currentStep + direction;
+  if (newStep < 0 || newStep > 3) return;
+  showStep(newStep);
+}
+
+function showStep(step) {
+  document.querySelectorAll('.step-panel').forEach((panel, i) => {
+    panel.classList.toggle('active', i === step);
+  });
+  document.querySelectorAll('.dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i === step);
+  });
+  
+  currentStep = step;
+  document.getElementById('prev-btn').disabled = step === 0;
+  document.getElementById('next-btn').disabled = step === 3;
+  document.getElementById('next-btn').textContent = step === 3 ? 'Restart →' : 'Next →';
+  
+  if (step === 3 && autoPlay) {
+    setTimeout(() => showStep(0), 2000);
+  }
+}
+
+function toggleAuto() {
+  autoPlay = !autoPlay;
+  document.getElementById('auto-toggle').classList.toggle('active', autoPlay);
+  
+  if (autoPlay) {
+    autoInterval = setInterval(() => {
+      const next = currentStep === 3 ? 0 : currentStep + 1;
+      showStep(next);
+    }, 3000);
+  } else {
+    clearInterval(autoInterval);
+  }
+}
+
+document.getElementById('next-btn').addEventListener('click', () => {
+  if (currentStep === 3) showStep(0);
+});
+</script>
+
+<!-- Dual Portals -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Platform</div>
+      <h2 class="section-title">Two Portals. Complete Visibility.</h2>
+      <p class="section-description">
+        Secure access for employees and comprehensive oversight for employers.
+      </p>
+    </div>
+    
+    <div class="portal-grid">
+      <!-- Employee Portal -->
+      <div class="portal-card highlight">
+        <span class="portal-icon">👤</span>
+        <h3 class="portal-title">Employee Portal</h3>
+        <p class="portal-subtitle">
+          Portal access 24/7 · Clinician evaluations 7am–12am
+        </p>
+        <ul class="portal-features">
+          <li><span class="check">✓</span> Report injury by phone or portal — same shift</li>
+          <li><span class="check">✓</span> Connect with clinician in minutes</li>
+          <li><span class="check">✓</span> Receive clear recommendation — documented and secured</li>
+          <li><span class="check">✓</span> Records shared only with authorized staff</li>
+        </ul>
+      </div>
+      
+      <!-- Employer Portal -->
+      <div class="portal-card">
+        <span class="portal-icon">📊</span>
+        <h3 class="portal-title">Employer Portal</h3>
+        <p class="portal-subtitle">
+          Full visibility. Complete control.
+        </p>
+        <ul class="portal-features">
+          <li><span class="check">📥</span> Case management from intake through resolution</li>
+          <li><span class="check">🔔</span> Real-time updates and clinician notes</li>
+          <li><span class="check">☣️</span> Exposure tracking with automated follow-up scheduling</li>
+          <li><span class="check">📋</span> OSHA 300/301 auto-generated reports</li>
+          <li><span class="check">📊</span> Cost & utilization analytics — exportable and audit-ready</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Clinical & Technology -->
+<section class="section-dark">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Clinical Excellence</div>
+      <h2 class="section-title">Physician-Supervised. Evidence-Based.</h2>
+      <p class="section-description">
+        Board-certified occupational health expertise with enterprise-grade technology.
+      </p>
+    </div>
+    
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🩺</span>
+        <h3 class="feature-title">Clinical Process</h3>
+        <p class="feature-description">
+          Licensed NPs and PAs conduct structured occupational health triage. Complex cases escalated to supervising physician. All recommendations follow ACOEM and ODG guidelines.
+        </p>
+      </div>
+      
+      <div class="feature-card">
+        <span class="feature-icon">🔒</span>
+        <h3 class="feature-title">HIPAA Compliance</h3>
+        <p class="feature-description">
+          End-to-end encryption (AES-256 at rest, TLS 1.3 in transit). Full HIPAA technical, physical, and administrative safeguards. BAAs available for all employer partners.
+        </p>
+      </div>
+      
+      <div class="feature-card">
+        <span class="feature-icon">📋</span>
+        <h3 class="feature-title">Audit-Ready Documentation</h3>
+        <p class="feature-description">
+          Every clinical interaction time-stamped and logged. Notes formatted for workers' comp, union requirements, and OSHA reporting. Fully auditable records.
+        </p>
+      </div>
+      
+      <div class="feature-card">
+        <span class="feature-icon">🔗</span>
+        <h3 class="feature-title">System Integration</h3>
+        <p class="feature-description">
+          Secure API-based integrations with workers' comp, HR, and EHR systems. All connections authenticated and encrypted. 99.9% uptime SLA with geo-redundant backups.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Common Questions</div>
+      <h2 class="section-title">Questions We Hear Most Often</h2>
+    </div>
+    
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3 class="faq-question">Will my department or employer see my medical records?</h3>
+        <p class="faq-answer">
+          No. Your medical records are private and are not shared with your employer without your permission. The only thing your department or facility receives is your work status — whether you're cleared for full duty, modified duty, or need time off — along with the date and general nature of the work-related injury. This is standard practice for any occupational health provider.
+        </p>
+      </div>
+      
+      <div class="faq-item">
+        <h3 class="faq-question">My injury doesn't seem that serious. Should I still report it?</h3>
+        <p class="faq-answer">
+          Yes — always start a case. Many injuries, including muscle injuries, joint impacts, and exposures, don't show their full extent right away. Having a clinical record from the day it happened protects you if symptoms get worse later. There's no downside to reporting something minor, but there can be a significant downside to not reporting something that turns out to be more serious.
+        </p>
+      </div>
+      
+      <div class="faq-item">
+        <h3 class="faq-question">Does this replace the emergency room?</h3>
+        <p class="faq-answer">
+          No — and it's not meant to. If your injury requires emergency care, the clinician will tell you immediately and contact the ER before you arrive. What FirstCall prevents is ending up in an emergency room for an injury that didn't need to be treated there in the first place — which happens far more often than it should.
+        </p>
+      </div>
+      
+      <div class="faq-item">
+        <h3 class="faq-question">I just had a needlestick. What do I do right now?</h3>
+        <p class="faq-answer">
+          Open a FirstCall case right now and identify it as an exposure. Do not wait until the end of your shift. Protective medication, when needed, is most effective when started within two hours. A physician will review your case immediately and, if medication is indicated, a prescription will be sent to the nearest pharmacy.
+        </p>
+      </div>
+      
+      <div class="faq-item">
+        <h3 class="faq-question">Who will I actually talk to?</h3>
+        <p class="faq-answer">
+          A licensed nurse practitioner or physician assistant — the same type of clinician you'd see at an occupational health clinic or urgent care. A board-certified physician supervises the team and personally reviews any decision that requires escalation, an exposure case, or a return-to-duty clearance. This is a physician-supervised clinical team, not an automated service.
+        </p>
+      </div>
+      
+      <div class="faq-item">
+        <h3 class="faq-question">Does this work the same way for healthcare workers as it does for first responders?</h3>
+        <p class="faq-answer">
+          Yes. Nurses, aides, technicians, and other clinical staff face the same kinds of on-the-job injuries as first responders — needlesticks, patient-handling injuries, workplace assaults — and are covered under the same workers' compensation rules. The FirstCall process is exactly the same, with documentation formatted to meet the requirements of your facility's HR and compliance teams.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
